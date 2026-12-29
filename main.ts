@@ -32,5 +32,10 @@ for (let index = 0; index < data.length; index++) {
   }
 }
 
+// A final line with no trailing line feed still counts as a line.
+if (data.length > 0 && data[data.length - 1] !== 10) {
+  counts.push(fields);
+}
+
 const answer = counts.length === 0 ? "" : counts.join("\n") + "\n";
 writeFileSync("/output/" + fileName.replace(/\.in$/, ".out"), answer);
